@@ -480,6 +480,12 @@ func editPostHandler(ctx context.Context, req *mcp.CallToolRequest, in editPostI
 
 func main() {
 	loadTokenFile()
+	if len(os.Args) > 1 && os.Args[1] == "set-thumbnail" {
+		os.Exit(runSetThumbnail(os.Args[2:]))
+	}
+	if len(os.Args) > 1 && os.Args[1] == "set-title" {
+		os.Exit(runSetTitle(os.Args[2:]))
+	}
 
 	server := mcp.NewServer(&mcp.Implementation{Name: "velog-mcp", Version: "0.1.0"}, nil)
 
@@ -507,6 +513,11 @@ func main() {
 		Name:        "velog_edit_post",
 		Description: "Edit an existing Velog post. Requires VELOG_ACCESS_TOKEN. All required fields must be re-sent (use velog_get_post first if needed).",
 	}, editPostHandler)
+
+	mcp.AddTool(server, &mcp.Tool{
+		Name:        "velog_upload_image",
+		Description: "Upload a local image (png, jpeg, gif, webp, up to 10MB) to Velog's CDN and return its URL plus a ready-to-paste markdown image tag. Requires VELOG_ACCESS_TOKEN. Velog rejects uploads that are not tied to an existing post, so pass `ref_id` (create the post first with velog_write_post is_temp=true, then publish it with velog_edit_post). Use the URL in the post body or as `thumbnail`.",
+	}, uploadImageHandler)
 
 	if err := server.Run(context.Background(), &mcp.StdioTransport{}); err != nil {
 		// Client disconnect / stdin EOF is the normal shutdown path.

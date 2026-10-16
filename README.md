@@ -11,6 +11,11 @@
 | `velog_get_post` | ⛔ | `id` 또는 `username + url_slug`로 단건 조회 |
 | `velog_write_post` | ✅ | 새 글 작성 (`is_temp=true`면 임시저장) |
 | `velog_edit_post` | ✅ | 기존 글 수정 (모든 필수 필드 재전송) |
+| `velog_upload_image` | ✅ | 로컬 이미지(png·jpeg·gif·webp, 10MB 이하)를 velog CDN에 올리고 URL과 마크다운 태그를 반환. **기존 글의 id(`ref_id`)가 필요**하다 — 없으면 403. 임시저장 글을 먼저 만들고 올린 뒤 `velog_edit_post`로 발행한다 |
+
+**CLI 하위 명령**: `velog-mcp-go set-thumbnail --username U --slug S --image PATH` — 이미 발행된 글에 썸네일을 붙인다(이미지 업로드 → 같은 내용으로 재저장 → 본문·제목 불변 검증). 본문을 모델이 옮겨 적지 않도록 코드가 처리하며, 결과를 JSON 한 줄(`{"status":"SET","url":...}`)로 출력한다. 이미 썸네일이 있으면 `SKIPPED`, 임시저장 글은 거부한다.
+
+`velog-mcp-go set-title --username U --slug S --title NEW [--expect-old OLD]` — 발행된 글의 제목만 바꾼다. 썸네일·시리즈·소개 문구는 그대로 다시 보내고, 저장 뒤 본문·주소(`url_slug`)·발행 시각·태그·공개 여부·썸네일이 그대로인지 확인한다. `--expect-old`를 주면 현재 제목이 정확히 그 값일 때만 바꾼다(그사이 고친 제목을 덮어쓰지 않으려는 안전장치).
 
 ## 설치
 
