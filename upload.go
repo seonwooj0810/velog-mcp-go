@@ -17,7 +17,7 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-const defaultUploadEndpoint = "https://v2.velog.io/api/v2/files/upload"
+const defaultUploadEndpoint = "https://v3.velog.io/api/files/v3/upload"
 
 var (
 	uploadEndpoint = getenv("VELOG_UPLOAD_ENDPOINT", defaultUploadEndpoint)
